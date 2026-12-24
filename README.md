@@ -13,10 +13,6 @@ Designed and simulated an 8-bit combinational Arithmetic Logic Unit (ALU) using 
 ## Tools Used
 Verilog HDL | EDA Playground | Icarus Verilog | EPWave
 
-## Simulation Waveform
-
-![ALU Waveform](simulation/alu_waveform.png)
-
 ## Repository Structure
 - `rtl/` — RTL design
 - `testbench/` — Functional verification
