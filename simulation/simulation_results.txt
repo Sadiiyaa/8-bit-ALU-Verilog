@@ -1,0 +1,19 @@
+PASS: A= 10 B=  5 OP=000 Result= 15 Carry=0 Zero=0
+PASS: A= 10 B=  5 OP=001 Result=  5 Carry=0 Zero=0
+PASS: A= 10 B=  5 OP=010 Result=  0 Carry=0 Zero=1
+PASS: A= 10 B=  5 OP=011 Result= 15 Carry=0 Zero=0
+PASS: A= 10 B=  5 OP=100 Result= 15 Carry=0 Zero=0
+PASS: A= 10 B=  0 OP=101 Result=245 Carry=0 Zero=0
+PASS: A= 10 B=  0 OP=110 Result= 20 Carry=0 Zero=0
+PASS: A= 10 B=  0 OP=111 Result=  5 Carry=0 Zero=0
+PASS: A=255 B=  1 OP=000 Result=  0 Carry=1 Zero=1
+PASS: A=  5 B= 10 OP=001 Result=251 Carry=1 Zero=0
+PASS: A= 25 B= 25 OP=001 Result=  0 Carry=0 Zero=1
+PASS: A=128 B=  0 OP=110 Result=  0 Carry=1 Zero=1
+PASS: A= 11 B=  0 OP=111 Result=  5 Carry=1 Zero=0
+-------------------------
+Passed = 13
+Failed = 0
+testbench.sv:75: $finish called at 130000 (1ps)
+Finding VCD file...
+./dump.vcd
