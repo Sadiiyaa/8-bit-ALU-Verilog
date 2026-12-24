@@ -10,6 +10,12 @@ Designed and simulated an 8-bit combinational Arithmetic Logic Unit (ALU) using 
 - Carry and zero flags
 - Self-checking testbench with 13 test cases
 
+
+## Live Simulation
+
+[Run ALU on EDA Playground](https://www.edaplayground.com/x/fnpT)
+
+
 ## Tools Used
 Verilog HDL | EDA Playground | Icarus Verilog | EPWave
 
