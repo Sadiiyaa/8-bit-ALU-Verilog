@@ -1,31 +1,34 @@
-# 8-bit ALU using Verilog HDL
+# Parameterized ALU using Verilog HDL
 
 ## Overview
-Designed and simulated an 8-bit combinational Arithmetic Logic Unit (ALU) using Verilog HDL with eight operations and automated functional verification.
+Designed and functionally verified a configurable Arithmetic Logic Unit supporting 8-bit, 16-bit and 32-bit architectures with 16 operations.
 
 ## Features
-- 8-bit inputs and output
-- 3-bit opcode
-- ADD, SUB, AND, OR, XOR, NOT, LSL and LSR operations
-- Carry and zero flags
-- Self-checking testbench with 13 test cases
+- Parameterized data width
+- 4-bit opcode
+- 16 arithmetic, logical, shift and rotate operations
+- Carry, Zero, Negative and Overflow flags
+- Reference-model-based self-checking testbench
 
-
-## Live Simulation
-
-[Run ALU on EDA Playground](https://www.edaplayground.com/x/fnpT)
-
+## Functional Verification
+- 28 directed and boundary test cases per configuration
+- 1,600 randomized test cases per configuration
+- 4,884 planned test cases across three configurations
+- Verification logs available in the simulation directory
 
 ## Tools Used
 Verilog HDL | EDA Playground | Icarus Verilog | EPWave
 
+## Simulation Waveform
+![Enhanced ALU Waveform](simulation/enhanced_alu_waveform.png)
+
 ## Repository Structure
 - `rtl/` — RTL design
 - `testbench/` — Functional verification
-- `simulation/` — Waveform and simulation results
+- `simulation/` — Waveforms and verification logs
 
 ## Future Scope
-- Parameterized bit width
-- 16 ALU operations
-- Overflow and negative flags
-- FPGA synthesis and timing analysis
+- Carry lookahead adder
+- RTL synthesis
+- Area, power and timing analysis
+- Processor datapath integration
