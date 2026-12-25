@@ -1,31 +1,110 @@
-module alu_8bit (
-    input [7:0] A, B,
-    input [2:0] opcode,
-    output reg [7:0] result,
+`timescale 1ns/1ps
+module alu #(
+    parameter WIDTH = 32
+)(
+    input [WIDTH-1:0] A, B,
+    input [3:0] opcode,
+
+    output reg [WIDTH-1:0] result,
     output reg carry,
-    output zero
+    output reg overflow,
+    output zero,
+    output negative
 );
 
+// ALU logic
+  
 always @(*) begin
-    result = 8'b0;
-    carry = 1'b0;
+
+    result = 0;
+    carry = 0;
+    overflow = 0;
 
     case (opcode)
-        3'b000: {carry, result} = A + B;
-        3'b001: {carry, result} = A - B;
-        3'b010: result = A & B;
-        3'b011: result = A | B;
-        3'b100: result = A ^ B;
-        3'b101: result = ~A;
-        3'b110: {carry, result} = {A, 1'b0};
-        3'b111: begin
-            result = A >> 1;
-            carry = A[0];
+
+        // Addition
+        4'b0000: begin
+            {carry, result} = A + B;
+            overflow = (A[WIDTH-1] == B[WIDTH-1]) &&
+                       (result[WIDTH-1] != A[WIDTH-1]);
         end
-        default: result = 8'b0;
+
+        // Subtraction
+        4'b0001: begin
+            {carry, result} = A - B;
+            overflow = (A[WIDTH-1] != B[WIDTH-1]) &&
+                       (result[WIDTH-1] != A[WIDTH-1]);
+        end
+
+        // Increment
+        4'b1011: begin
+            {carry, result} = A + 1'b1;
+            overflow = !A[WIDTH-1] && result[WIDTH-1];
+        end
+
+        // Decrement
+        4'b1100: begin
+            {carry, result} = A - 1'b1;
+            overflow = A[WIDTH-1] && !result[WIDTH-1];
+        end
+        
+        // Logical operations
+
+        4'b0010: result = A & B;
+
+        4'b0011: result = A | B;
+
+        4'b0100: result = A ^ B;
+
+        4'b0101: result = ~A;
+
+        4'b1000: result = ~(A & B);
+
+        4'b1001: result = ~(A | B);
+
+        4'b1010: result = ~(A ^ B);
+      
+
+      
+        
+        // Logical Shift Left
+        4'b0110: begin
+            carry = A[WIDTH-1];
+            result = A << 1;
+        end
+
+        // Logical Shift Right
+        4'b0111: begin
+            carry = A[0];
+            result = A >> 1;
+        end
+
+        // Arithmetic Shift Right
+        4'b1101: begin
+            carry = A[0];
+            result = $signed(A) >>> 1;
+        end
+
+        // Rotate Left
+        4'b1110: begin
+            carry = A[WIDTH-1];
+            result = {A[WIDTH-2:0], A[WIDTH-1]};
+        end
+
+        // Rotate Right
+        4'b1111: begin
+            carry = A[0];
+            result = {A[0], A[WIDTH-1:1]};
+        end
+
+        default: result = 0;
+
     endcase
 end
 
-assign zero = (result == 8'b0);
+assign zero = (result == 0);
+assign negative = result[WIDTH-1];
+
 
 endmodule
+
